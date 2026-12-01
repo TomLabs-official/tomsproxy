@@ -24,3 +24,9 @@ The app uses Ultraviolet, Bare Mux, Epoxy Transport, and Wisp JS. Browsing behav
 ```powershell
 npm test
 ```
+
+## Deploy to Render
+
+Create a Render web service from this repository and select the Docker runtime. The Dockerfile binds the server to `0.0.0.0` and uses Render's `PORT` environment variable.
+
+Exposing a proxy publicly can create abuse and bandwidth risks. Use access controls and deploy only in an environment you trust.
