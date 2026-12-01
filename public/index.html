@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5f2">
+    <meta name="description" content="Tom's Proxy — a simple browser powered by Ultraviolet.">
+    <title>Tom's Proxy</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Tom's Proxy home">
+          <span>Tom's Proxy</span>
+        </a>
+        <div class="status"><span class="status-dot"></span><span id="status-text">Ready to browse</span></div>
+      </header>
+
+      <section class="hero" id="home">
+        <p class="eyebrow">A SIMPLE WEB PROXY</p>
+        <h1>Tom's Proxy</h1>
+        <p class="intro">Enter a website or search for something.</p>
+
+        <form class="address-form" id="address-form">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          </span>
+          <label class="sr-only" for="address">Search the web or enter an address</label>
+          <input id="address" name="address" type="text" placeholder="Search or enter a website..." autocomplete="off" spellcheck="false" autofocus>
+          <button type="submit" aria-label="Go">
+            <span>Go</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"></path></svg>
+          </button>
+        </form>
+        <p class="hint"><kbd>Enter</kbd> to browse <span class="hint-separator">·</span> Try <button type="button" class="inline-link" data-url="https://example.com">example.com</button></p>
+
+        <section class="shortcuts" aria-label="Quick links">
+          <p class="section-label">OR GO TO</p>
+          <div class="shortcut-grid">
+            <button class="shortcut" type="button" data-url="https://wikipedia.org">
+              <span class="shortcut-icon wiki">W</span><span><strong>Wikipedia</strong></span><span class="shortcut-arrow">↗</span>
+            </button>
+            <button class="shortcut" type="button" data-url="https://github.com">
+              <span class="shortcut-icon github">⌘</span><span><strong>GitHub</strong></span><span class="shortcut-arrow">↗</span>
+            </button>
+            <button class="shortcut" type="button" data-url="https://reddit.com">
+              <span class="shortcut-icon reddit">r</span><span><strong>Reddit</strong></span><span class="shortcut-arrow">↗</span>
+            </button>
+            <button class="shortcut" type="button" data-url="https://example.com">
+              <span class="shortcut-icon example">◎</span><span><strong>Example</strong></span><span class="shortcut-arrow">↗</span>
+            </button>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>A Tom Labs production.</span>
+          <span><a href="/terms.html">Terms of service</a> · Powered by <a href="https://github.com/titaniumnetwork-dev/Ultraviolet" target="_blank" rel="noreferrer">Ultraviolet</a></span>
+        </footer>
+      </section>
+
+      <section class="browser" id="browser" hidden aria-label="Proxied browser">
+        <div class="browser-toolbar">
+          <button type="button" class="toolbar-button" id="home-button" aria-label="Back to home" title="Home">⌂</button>
+          <div class="browser-address"><span class="lock">↗</span><span id="current-address"></span></div>
+          <button type="button" class="toolbar-button" id="reload-button" aria-label="Reload page" title="Reload">↻</button>
+          <button type="button" class="toolbar-button close-button" id="close-button" aria-label="Close browser" title="Close">×</button>
+        </div>
+        <iframe id="proxy-frame" title="Proxied website" referrerpolicy="no-referrer"></iframe>
+      </section>
+    </main>
+    <script src="/uv/uv.bundle.js"></script>
+    <script src="/uv/uv.config.js"></script>
+    <script src="/baremux/index.js"></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
